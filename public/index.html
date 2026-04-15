@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 to Video Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link active">Base64 Converter</a>
+            <a href="rotator.html" class="nav-link">Video Rotator</a>
+        </nav>
+        <header>
+            <h1>Video Generator</h1>
+            <p>Convert your Base64 strings into high-quality video files instantly.</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="input-group">
+                    <label for="base64Input">Base64 String</label>
+                    <textarea id="base64Input" placeholder="Paste your base64 string here..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="fileName">Filename (optional)</label>
+                    <input type="text" id="fileName" placeholder="my-video.mp4">
+                </div>
+
+                <div class="input-group">
+                    <label for="qualitySelect">Output Quality / Upscale</label>
+                    <select id="qualitySelect">
+                        <option value="1">Standard (Original Size)</option>
+                        <option value="2">HD (2x Enhanced)</option>
+                        <option value="4">Ultra HD (4x Super Resolution)</option>
+                        <option value="8">8K Cinematic (8x Insane Max)</option>
+                    </select>
+                </div>
+
+                <button id="convertBtn" class="primary-btn">
+                    <span class="btn-text">Convert & Save</span>
+                    <div class="loader" id="loader"></div>
+                </button>
+            </div>
+
+            <div id="statusMessage" class="status-message hidden"></div>
+
+            <div id="comparisonContainer" class="comparison-container hidden">
+                <div class="comparison-header">
+                    <h3>Quality Comparison</h3>
+                    <p>Move the slider to compare original (left) and upscaled (right).</p>
+                </div>
+                <div class="video-compare-wrapper" id="videoWrapper">
+                    <video id="videoUpscaled" class="video-layer" muted loop playsinline></video>
+                    <div class="video-original-container" id="originalContainer">
+                        <video id="videoOriginal" class="video-layer" muted loop playsinline></video>
+                    </div>
+                    <div class="comparison-slider" id="comparisonSlider">
+                        <div class="slider-handle"></div>
+                    </div>
+                </div>
+                <div class="comparison-actions">
+                    <button id="playBothBtn" class="secondary-btn">Play Both</button>
+                    <a id="downloadUpscaled" class="download-link" href="#" download>Download Upscaled</a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Base64-to-Video Engine. Fast. Secure. Local.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
