@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Rotator - Pro Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link">Base64 Converter</a>
+            <a href="rotator.html" class="nav-link active">Video Rotator</a>
+        </nav>
+
+        <header>
+            <h1>Video Rotator</h1>
+            <p>Select a video from your computer or the server to rotate.</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="input-group">
+                    <label>Source Type</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="sourceType" value="upload" checked> Upload File
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="sourceType" value="server"> Server Files
+                        </label>
+                    </div>
+                </div>
+
+                <div id="uploadSection" class="input-group">
+                    <label for="videoFile">Upload Video</label>
+                    <input type="file" id="videoFile" accept="video/mp4">
+                </div>
+
+                <div id="serverSection" class="input-group hidden">
+                    <label for="serverVideos">Select Server Video</label>
+                    <select id="serverVideos">
+                        <option value="">Loading videos...</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="rotationAngle">Rotation Angle</label>
+                    <select id="rotationAngle">
+                        <option value="90">90° Clockwise</option>
+                        <option value="180">180° Flip</option>
+                        <option value="270">90° Counter-Clockwise</option>
+                    </select>
+                </div>
+
+                <button id="rotateBtn" class="primary-btn">
+                    <span class="btn-text">Rotate Video</span>
+                    <div class="loader" id="loader"></div>
+                </button>
+            </div>
+
+            <div id="statusMessage" class="status-message hidden"></div>
+
+            <div id="resultContainer" class="comparison-container hidden">
+                <div class="comparison-header">
+                    <h3>Rotated Video</h3>
+                </div>
+                <div class="video-compare-wrapper">
+                    <video id="resultVideo" class="video-layer" controls loop playsinline></video>
+                </div>
+                <div class="comparison-actions">
+                    <a id="downloadBtn" class="download-link" href="#" download>Download Rotated Video</a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Video Rotator Engine. Fast. Secure. Local.</p>
+        </footer>
+    </div>
+    <script src="rotator.js"></script>
+</body>
+</html>
